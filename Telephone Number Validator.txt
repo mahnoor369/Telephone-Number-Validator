@@ -1,0 +1,99 @@
+** start of index.html **
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>US Telephone Validator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>US Telephone Number Validator</h2>
+
+<input type="text" id="user-input" placeholder="Enter phone number">
+<button id="check-btn">Check</button>
+<button id="clear-btn">Clear</button>
+
+<p id="results-div"></p>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+
+** end of index.html **
+
+** start of styles.css **
+
+body {
+  font-family: Arial, sans-serif;
+  padding: 20px;
+  background-color: #f4f4f4;
+}
+
+input {
+  padding: 8px;
+  width: 250px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+button {
+  padding: 8px 12px;
+  margin-left: 5px;
+  border-radius: 5px;
+  border: none;
+  background-color: #007BFF;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+#results-div {
+  margin-top: 15px;
+  font-weight: bold;
+  font-size: 1.1em;
+}
+
+
+** end of styles.css **
+
+** start of script.js **
+
+const userInput = document.getElementById('user-input');
+const checkBtn = document.getElementById('check-btn');
+const clearBtn = document.getElementById('clear-btn');
+const resultsDiv = document.getElementById('results-div');
+
+// Regex for valid US phone numbers
+const usPhoneRegex = /^(1\s?)?(\(\d{3}\)|\d{3})[\s\-]?\d{3}[\s\-]?\d{4}$/;
+
+checkBtn.addEventListener('click', () => {
+  const number = userInput.value.trim();
+
+  if (!number) {
+    alert("Please provide a phone number");
+    return;
+  }
+
+  if (usPhoneRegex.test(number)) {
+    resultsDiv.textContent = `Valid US number: ${number}`;
+  } else {
+    resultsDiv.textContent = `Invalid US number: ${number}`;
+  }
+});
+
+clearBtn.addEventListener('click', () => {
+  resultsDiv.textContent = '';
+  userInput.value = '';
+});
+
+
+** end of script.js **
+
